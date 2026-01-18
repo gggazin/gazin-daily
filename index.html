@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gazin Daily - Company Tracker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #0f3460;
+            --highlight: #e94560;
+            --success: #00d9a3;
+            --warning: #ffa500;
+            --text-light: #ffffff;
+            --text-gray: #b0b0b0;
+            --card-bg: #252a3a;
+            --border: #3a3f52;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--text-light);
+            min-height: 100vh;
+            padding-bottom: 2rem;
+        }
+        
+        /* Header */
+        .header {
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--highlight), var(--success));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .last-updated {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .refresh-indicator {
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+        
+        /* Market Overview */
+        .market-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .overview-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .overview-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(233, 69, 96, 0.2);
+        }
+        
+        .overview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+        
+        .company-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        .company-ticker {
+            font-size: 0.85rem;
+            color: var(--text-gray);
+            background: var(--accent);
+            padding: 0.3rem 0.6rem;
+            border-radius: 6px;
+        }
+        
+        .price-info {
+            margin: 1rem 0;
+        }
+        
+        .current-price {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .price-change {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.3rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .price-change.positive {
+            background: rgba(0, 217, 163, 0.2);
+            color: var(--success);
+        }
+        
+        .price-change.negative {
+            background: rgba(233, 69, 96, 0.2);
+            color: var(--highlight);
+        }
+        
+        .valuation-tag {
+            background: var(--accent);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            margin-top: 0.5rem;
+            display: inline-block;
+        }
+        
+        /* Company Sections */
+        .company-section {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border);
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .company-logo {
+            width: 40px;
+            height: 40px;
+            background: var(--accent);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        /* News Feed */
+        .news-grid {
+            display: grid;
+            gap: 1rem;
+        }
+        
+        .news-item {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .news-item:hover {
+            border-color: var(--highlight);
+            background: rgba(0, 0, 0, 0.3);
+        }
+        
+        .news-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .news-source {
+            font-size: 0.75rem;
+            color: var(--text-gray);
+            background: var(--accent);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            white-space: nowrap;
+        }
+        
+        .news-time {
+            font-size: 0.75rem;
+            color: var(--text-gray);
+            white-space: nowrap;
+        }
+        
+        .news-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+        }
+        
+        .news-summary {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            line-height: 1.5;
+        }
+        
+        .news-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+        
+        .tag {
+            font-size: 0.7rem;
+            background: var(--accent);
+            color: var(--text-gray);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+        }
+        
+        /* Analytics Section */
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .metric-card {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+        }
+        
+        .metric-label {
+            font-size: 0.85rem;
+            color: var(--text-gray);
+            margin-bottom: 0.5rem;
+        }
+        
+        .metric-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--text-light);
+        }
+        
+        .metric-trend {
+            font-size: 0.8rem;
+            margin-top: 0.3rem;
+        }
+        
+        .trend-up {
+            color: var(--success);
+        }
+        
+        .trend-down {
+            color: var(--highlight);
+        }
+        
+        /* Chart Placeholder */
+        .chart-container {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-gray);
+        }
+        
+        /* Loading State */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid var(--border);
+            border-top-color: var(--highlight);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .logo {
+                font-size: 1.5rem;
+            }
+            
+            .container {
+                padding: 1rem;
+            }
+            
+            .section-title {
+                font-size: 1.2rem;
+            }
+            
+            .current-price {
+                font-size: 1.5rem;
+            }
+            
+            .market-overview {
+                grid-template-columns: 1fr;
+            }
+            
+            .analytics-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <div class="logo">📊 Gazin Daily</div>
+            <div class="last-updated">
+                <span class="refresh-indicator"></span>
+                <span>Last updated: <span id="updateTime">Loading...</span></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Market Overview -->
+        <div class="market-overview" id="marketOverview">
+            <!-- Will be populated by JavaScript -->
+        </div>
+
+        <!-- Triumph Financial -->
+        <div class="company-section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <div class="company-logo" style="background: linear-gradient(135deg, #667eea, #764ba2);">TF</div>
+                    Triumph Financial
+                </h2>
+            </div>
+            
+            <h3 style="margin-bottom: 1rem; color: var(--text-gray);">Latest News</h3>
+            <div class="news-grid" id="triumphNews">
+                <!-- News will be populated by JavaScript -->
+            </div>
+            
+            <h3 style="margin: 2rem 0 1rem; color: var(--text-gray);">Analytics</h3>
+            <div class="analytics-grid" id="triumphAnalytics">
+                <!-- Analytics will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Addi -->
+        <div class="company-section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <div class="company-logo" style="background: linear-gradient(135deg, #f093fb, #f5576c);">AD</div>
+                    Addi
+                </h2>
+            </div>
+            
+            <h3 style="margin-bottom: 1rem; color: var(--text-gray);">Latest News</h3>
+            <div class="news-grid" id="addiNews">
+                <!-- News will be populated by JavaScript -->
+            </div>
+            
+            <h3 style="margin: 2rem 0 1rem; color: var(--text-gray);">Analytics</h3>
+            <div class="analytics-grid" id="addiAnalytics">
+                <!-- Analytics will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Amazon -->
+        <div class="company-section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <div class="company-logo" style="background: linear-gradient(135deg, #fa709a, #fee140);">AZ</div>
+                    Amazon
+                </h2>
+            </div>
+            
+            <h3 style="margin-bottom: 1rem; color: var(--text-gray);">Latest News</h3>
+            <div class="news-grid" id="amazonNews">
+                <!-- News will be populated by JavaScript -->
+            </div>
+            
+            <h3 style="margin: 2rem 0 1rem; color: var(--text-gray);">Analytics</h3>
+            <div class="analytics-grid" id="amazonAnalytics">
+                <!-- Analytics will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Google -->
+        <div class="company-section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <div class="company-logo" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">GO</div>
+                    Google (Alphabet Inc.)
+                </h2>
+            </div>
+            
+            <h3 style="margin-bottom: 1rem; color: var(--text-gray);">Latest News</h3>
+            <div class="news-grid" id="googleNews">
+                <!-- News will be populated by JavaScript -->
+            </div>
+            
+            <h3 style="margin: 2rem 0 1rem; color: var(--text-gray);">Analytics</h3>
+            <div class="analytics-grid" id="googleAnalytics">
+                <!-- Analytics will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mock data structure - In production, this would fetch from APIs
+        const companies = {
+            triumph: {
+                name: 'Triumph Financial',
+                ticker: 'TFIN',
+                price: 97.45,
+                change: 2.34,
+                changePercent: 2.46,
+                type: 'public'
+            },
+            addi: {
+                name: 'Addi',
+                ticker: 'PRIVATE',
+                valuation: '$715M',
+                lastRound: 'Series C',
+                type: 'private'
+            },
+            amazon: {
+                name: 'Amazon',
+                ticker: 'AMZN',
+                price: 218.75,
+                change: -1.23,
+                changePercent: -0.56,
+                type: 'public'
+            },
+            google: {
+                name: 'Google',
+                ticker: 'GOOGL',
+                price: 186.42,
+                change: 3.12,
+                changePercent: 1.70,
+                type: 'public'
+            }
+        };
+
+        const newsData = {
+            triumph: [
+                {
+                    title: 'Triumph Financial Reports Strong Q4 Earnings',
+                    summary: 'Company exceeds analyst expectations with revenue growth driven by factoring business expansion.',
+                    source: 'Financial Times',
+                    time: '2 hours ago',
+                    tags: ['Earnings', 'Finance']
+                },
+                {
+                    title: 'Digital Freight Platform Sees User Growth',
+                    summary: 'Triumph\'s Triumph Business Capital continues to gain market share in the transportation sector.',
+                    source: 'Bloomberg',
+                    time: '5 hours ago',
+                    tags: ['Technology', 'Growth']
+                }
+            ],
+            addi: [
+                {
+                    title: 'Addi Expands Buy Now Pay Later Services in Latin America',
+                    summary: 'Colombian fintech secures new partnerships with major retailers across Brazil and Mexico.',
+                    source: 'TechCrunch',
+                    time: '1 hour ago',
+                    tags: ['Fintech', 'Expansion']
+                },
+                {
+                    title: 'Series C Funding Round Positions Addi for Regional Growth',
+                    summary: 'Company\'s $715M valuation reflects strong performance in BNPL market.',
+                    source: 'Crunchbase News',
+                    time: '1 day ago',
+                    tags: ['Funding', 'Valuation']
+                }
+            ],
+            amazon: [
+                {
+                    title: 'Amazon Web Services Announces New AI Features',
+                    summary: 'AWS launches enhanced machine learning tools for enterprise customers, competing with Microsoft Azure.',
+                    source: 'Reuters',
+                    time: '30 min ago',
+                    tags: ['AWS', 'AI', 'Cloud']
+                },
+                {
+                    title: 'E-commerce Giant Reports Holiday Season Success',
+                    summary: 'Record-breaking sales during peak shopping period drive Q4 revenue expectations higher.',
+                    source: 'CNBC',
+                    time: '3 hours ago',
+                    tags: ['Retail', 'Earnings']
+                },
+                {
+                    title: 'Prime Video Secures Exclusive Sports Rights Deal',
+                    summary: 'Amazon strengthens streaming position with new multi-year broadcasting agreement.',
+                    source: 'The Verge',
+                    time: '6 hours ago',
+                    tags: ['Streaming', 'Sports']
+                }
+            ],
+            google: [
+                {
+                    title: 'Google Gemini AI Model Shows Performance Gains',
+                    summary: 'Latest updates to Gemini demonstrate improved reasoning capabilities across multiple benchmarks.',
+                    source: 'The Information',
+                    time: '45 min ago',
+                    tags: ['AI', 'Gemini']
+                },
+                {
+                    title: 'Alphabet Cloud Revenue Exceeds Expectations',
+                    summary: 'Google Cloud Platform continues strong growth trajectory with enterprise adoption.',
+                    source: 'Wall Street Journal',
+                    time: '4 hours ago',
+                    tags: ['Cloud', 'Revenue']
+                },
+                {
+                    title: 'Search Engine Updates Focus on Content Quality',
+                    summary: 'New algorithm changes aim to surface more authoritative and helpful content.',
+                    source: 'Search Engine Land',
+                    time: '7 hours ago',
+                    tags: ['Search', 'Algorithm']
+                }
+            ]
+        };
+
+        const analyticsData = {
+            triumph: [
+                { label: 'Market Cap', value: '$2.4B', trend: '+5.2%', trendUp: true },
+                { label: 'P/E Ratio', value: '18.4', trend: 'Industry avg: 21.3', trendUp: false },
+                { label: '52-Week Range', value: '$72 - $104', trend: 'Near high', trendUp: true },
+                { label: 'Volume', value: '245K', trend: '+12%', trendUp: true }
+            ],
+            addi: [
+                { label: 'Valuation', value: '$715M', trend: 'Series C', trendUp: true },
+                { label: 'Total Funding', value: '$350M', trend: 'Well-capitalized', trendUp: true },
+                { label: 'Markets', value: '3 Countries', trend: 'Expanding', trendUp: true },
+                { label: 'Growth Rate', value: '4x YoY', trend: 'Accelerating', trendUp: true }
+            ],
+            amazon: [
+                { label: 'Market Cap', value: '$2.2T', trend: '+8.3%', trendUp: true },
+                { label: 'P/E Ratio', value: '62.8', trend: 'Premium valuation', trendUp: true },
+                { label: '52-Week Range', value: '$139 - $227', trend: 'Near high', trendUp: true },
+                { label: 'Revenue (TTM)', value: '$604B', trend: '+12%', trendUp: true }
+            ],
+            google: [
+                { label: 'Market Cap', value: '$2.3T', trend: '+14.2%', trendUp: true },
+                { label: 'P/E Ratio', value: '28.5', trend: 'Attractive vs peers', trendUp: true },
+                { label: '52-Week Range', value: '$122 - $193', trend: 'Strong momentum', trendUp: true },
+                { label: 'Revenue (TTM)', value: '$328B', trend: '+9%', trendUp: true }
+            ]
+        };
+
+        function updateMarketOverview() {
+            const container = document.getElementById('marketOverview');
+            container.innerHTML = '';
+            
+            Object.values(companies).forEach(company => {
+                const card = document.createElement('div');
+                card.className = 'overview-card';
+                
+                if (company.type === 'public') {
+                    const changeClass = company.change >= 0 ? 'positive' : 'negative';
+                    const changeSymbol = company.change >= 0 ? '▲' : '▼';
+                    
+                    card.innerHTML = `
+                        <div class="overview-header">
+                            <div>
+                                <div class="company-name">${company.name}</div>
+                            </div>
+                            <div class="company-ticker">${company.ticker}</div>
+                        </div>
+                        <div class="price-info">
+                            <div class="current-price">$${company.price.toFixed(2)}</div>
+                            <div class="price-change ${changeClass}">
+                                ${changeSymbol} $${Math.abs(company.change).toFixed(2)} (${Math.abs(company.changePercent).toFixed(2)}%)
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    card.innerHTML = `
+                        <div class="overview-header">
+                            <div>
+                                <div class="company-name">${company.name}</div>
+                            </div>
+                            <div class="company-ticker">${company.ticker}</div>
+                        </div>
+                        <div class="price-info">
+                            <div class="valuation-tag">
+                                Valuation: ${company.valuation}
+                            </div>
+                            <div class="valuation-tag">
+                                ${company.lastRound}
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                container.appendChild(card);
+            });
+        }
+
+        function updateNews(companyKey, elementId) {
+            const container = document.getElementById(elementId);
+            container.innerHTML = '';
+            
+            newsData[companyKey].forEach(news => {
+                const newsItem = document.createElement('div');
+                newsItem.className = 'news-item';
+                
+                newsItem.innerHTML = `
+                    <div class="news-header">
+                        <div class="news-source">${news.source}</div>
+                        <div class="news-time">${news.time}</div>
+                    </div>
+                    <div class="news-title">${news.title}</div>
+                    <div class="news-summary">${news.summary}</div>
+                    <div class="news-tags">
+                        ${news.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                    </div>
+                `;
+                
+                container.appendChild(newsItem);
+            });
+        }
+
+        function updateAnalytics(companyKey, elementId) {
+            const container = document.getElementById(elementId);
+            container.innerHTML = '';
+            
+            analyticsData[companyKey].forEach(metric => {
+                const metricCard = document.createElement('div');
+                metricCard.className = 'metric-card';
+                
+                const trendClass = metric.trendUp ? 'trend-up' : 'trend-down';
+                
+                metricCard.innerHTML = `
+                    <div class="metric-label">${metric.label}</div>
+                    <div class="metric-value">${metric.value}</div>
+                    <div class="metric-trend ${trendClass}">${metric.trend}</div>
+                `;
+                
+                container.appendChild(metricCard);
+            });
+        }
+
+        function updateDashboard() {
+            // Update timestamp
+            const now = new Date();
+            document.getElementById('updateTime').textContent = now.toLocaleString('en-US', {
+                month: 'short',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            
+            // Update all sections
+            updateMarketOverview();
+            updateNews('triumph', 'triumphNews');
+            updateNews('addi', 'addiNews');
+            updateNews('amazon', 'amazonNews');
+            updateNews('google', 'googleNews');
+            updateAnalytics('triumph', 'triumphAnalytics');
+            updateAnalytics('addi', 'addiAnalytics');
+            updateAnalytics('amazon', 'amazonAnalytics');
+            updateAnalytics('google', 'googleAnalytics');
+        }
+
+        // Initial load
+        updateDashboard();
+
+        // Auto-refresh every 5 minutes
+        setInterval(updateDashboard, 5 * 60 * 1000);
+        
+        // Simulate real-time updates every 30 seconds (for demo purposes)
+        setInterval(() => {
+            // Randomly update stock prices
+            Object.keys(companies).forEach(key => {
+                if (companies[key].type === 'public') {
+                    const randomChange = (Math.random() - 0.5) * 2;
+                    companies[key].price += randomChange;
+                    companies[key].change = randomChange;
+                    companies[key].changePercent = (randomChange / companies[key].price) * 100;
+                }
+            });
+            updateMarketOverview();
+        }, 30000);
+    </script>
+</body>
+</html>
