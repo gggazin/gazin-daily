@@ -125,12 +125,6 @@
             border: 1px solid var(--border);
         }
 
-        .btn-ghost {
-            background: transparent;
-            color: var(--text-gray);
-            border: 1px solid var(--border);
-        }
-
         .btn-danger {
             background: rgba(233, 69, 96, 0.15);
             color: var(--highlight);
@@ -379,133 +373,6 @@
 
         @keyframes spin { to { transform: rotate(360deg); } }
 
-        /* ── Modal ── */
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.65);
-            backdrop-filter: blur(4px);
-            z-index: 200;
-            align-items: center;
-            justify-content: center;
-            padding: 1rem;
-        }
-
-        .modal-overlay.open { display: flex; }
-
-        .modal {
-            background: var(--secondary);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 1.75rem;
-            width: 100%;
-            max-width: 520px;
-            max-height: 85vh;
-            display: flex;
-            flex-direction: column;
-            gap: 1.25rem;
-        }
-
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .modal-title {
-            font-size: 1.2rem;
-            font-weight: 700;
-        }
-
-        .modal-close {
-            background: none;
-            border: none;
-            color: var(--text-gray);
-            font-size: 1.4rem;
-            cursor: pointer;
-            line-height: 1;
-            padding: 0.2rem 0.4rem;
-            border-radius: 4px;
-            transition: color 0.2s;
-        }
-
-        .modal-close:hover { color: var(--text-light); }
-
-        .company-list {
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-            flex: 1;
-        }
-
-        .company-row {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            padding: 0.75rem 1rem;
-            background: rgba(0,0,0,0.2);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-        }
-
-        .company-row-logo {
-            width: 32px;
-            height: 32px;
-            border-radius: 6px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            font-size: 0.85rem;
-            flex-shrink: 0;
-        }
-
-        .company-row-info {
-            flex: 1;
-            min-width: 0;
-        }
-
-        .company-row-name {
-            font-size: 0.9rem;
-            font-weight: 600;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .company-row-ticker {
-            font-size: 0.75rem;
-            color: var(--text-gray);
-        }
-
-        .empty-list {
-            text-align: center;
-            padding: 1.5rem;
-            color: var(--text-gray);
-            font-size: 0.9rem;
-        }
-
-        /* Add company form */
-        .add-form {
-            border-top: 1px solid var(--border);
-            padding-top: 1.25rem;
-        }
-
-        .add-form-label {
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--text-gray);
-            margin-bottom: 0.6rem;
-            display: block;
-        }
-
-        .add-form-row {
-            display: flex;
-            gap: 0.6rem;
-        }
-
         .form-input {
             background: rgba(0,0,0,0.3);
             border: 1px solid var(--border);
@@ -520,7 +387,84 @@
         .form-input:focus { border-color: var(--highlight); }
         .form-input::placeholder { color: var(--text-gray); }
         .form-input.name-input { flex: 1; min-width: 0; }
-        .form-input.ticker-input { width: 80px; }
+        .form-input.ticker-input { width: 100px; }
+
+        /* Research links */
+        .research-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .research-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.3rem 0.7rem;
+            background: rgba(15, 52, 96, 0.6);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            color: var(--text-gray);
+            text-decoration: none;
+            transition: border-color 0.2s, color 0.2s, background 0.2s;
+            white-space: nowrap;
+        }
+
+        .research-link:hover {
+            border-color: var(--success);
+            color: var(--success);
+            background: rgba(0, 217, 163, 0.08);
+        }
+
+        /* Inline add-company card */
+        .add-company-card {
+            background: var(--card-bg);
+            border: 2px dashed var(--border);
+            border-radius: 12px;
+            padding: 1.25rem 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: border-color 0.2s;
+        }
+
+        .add-company-card:focus-within {
+            border-color: var(--highlight);
+        }
+
+        .add-company-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-gray);
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .add-company-row {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        /* Remove button on section header */
+        .btn-remove {
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-gray);
+            font-size: 0.8rem;
+            padding: 0.3rem 0.6rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: color 0.2s, border-color 0.2s, background 0.2s;
+            flex-shrink: 0;
+        }
+
+        .btn-remove:hover {
+            color: var(--highlight);
+            border-color: rgba(233, 69, 96, 0.4);
+            background: rgba(233, 69, 96, 0.08);
+        }
 
         /* Responsive */
         @media (max-width: 768px) {
@@ -530,8 +474,8 @@
             .section-title { font-size: 1.1rem; }
             .current-price { font-size: 1.5rem; }
             .market-overview { grid-template-columns: 1fr; }
-            .add-form-row { flex-wrap: wrap; }
-            .form-input.ticker-input { width: 70px; }
+            .add-company-row { flex-direction: column; }
+            .form-input.ticker-input { width: 100%; }
         }
     </style>
 </head>
@@ -547,7 +491,6 @@
                 <span id="updateTime">Loading…</span>
             </div>
             <button class="btn btn-primary" id="refreshBtn" onclick="handleRefreshNow()">Refresh Now</button>
-            <button class="btn btn-secondary" onclick="openModal()">Manage Companies</button>
         </div>
     </div>
 </div>
@@ -556,25 +499,16 @@
 <div class="container">
     <div class="market-overview" id="marketOverview"></div>
     <div id="companySections"></div>
-</div>
 
-<!-- Manage Companies Modal -->
-<div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
-    <div class="modal">
-        <div class="modal-header">
-            <div class="modal-title">Manage Tracked Companies</div>
-            <button class="modal-close" onclick="closeModal()" aria-label="Close">✕</button>
-        </div>
-
-        <div class="company-list" id="companyList"></div>
-
-        <div class="add-form">
-            <label class="add-form-label">Add Company</label>
-            <div class="add-form-row">
-                <input class="form-input name-input" id="addName" type="text" placeholder="Company name" maxlength="80" />
-                <input class="form-input ticker-input" id="addTicker" type="text" placeholder="Ticker" maxlength="10" />
-                <button class="btn btn-primary" onclick="handleAddCompany()">Add</button>
-            </div>
+    <!-- Inline add company -->
+    <div class="add-company-card">
+        <div class="add-company-title">+ Track a New Company</div>
+        <div class="add-company-row">
+            <input class="form-input name-input" id="addName" type="text" placeholder="Company name (e.g. Tesla)" maxlength="80"
+                   onkeydown="if(event.key==='Enter') handleAddCompany()" />
+            <input class="form-input ticker-input" id="addTicker" type="text" placeholder="Ticker (optional)" maxlength="10"
+                   onkeydown="if(event.key==='Enter') handleAddCompany()" />
+            <button class="btn btn-primary" onclick="handleAddCompany()">Add &amp; Fetch</button>
         </div>
     </div>
 </div>
@@ -849,11 +783,30 @@ function renderNewsSection(company, cacheEntry, state) {
     if (meta) meta.textContent = formatFetchTime(fetchedAt);
 }
 
+function researchLinks(company) {
+    const name   = encodeURIComponent(company.name);
+    const ticker = company.ticker;
+    const links  = [
+        { label: '📰 Google News',  href: `https://news.google.com/search?q=${name}` },
+        { label: '🔍 Google',       href: `https://www.google.com/search?q=${name}` },
+        { label: '📚 Wikipedia',    href: `https://en.wikipedia.org/w/index.php?search=${name}` },
+        { label: '💼 LinkedIn',     href: `https://www.linkedin.com/search/results/companies/?keywords=${name}` },
+        { label: '📊 Crunchbase',   href: `https://www.crunchbase.com/textsearch?q=${name}` },
+    ];
+    if (ticker) {
+        links.splice(1, 0, { label: `💹 ${ticker} on Yahoo Finance`, href: `https://finance.yahoo.com/quote/${encodeURIComponent(ticker)}` });
+        links.push({ label: '🏛 SEC EDGAR', href: `https://www.sec.gov/cgi-bin/browse-edgar?company=${encodeURIComponent(ticker)}&action=getcompany` });
+    }
+    return links.map(l =>
+        `<a class="research-link" href="${escapeAttr(l.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)}</a>`
+    ).join('');
+}
+
 function renderAllSections(companies, cache) {
     const container = document.getElementById('companySections');
     container.innerHTML = '';
 
-    companies.forEach(company => {
+    companies.forEach((company, index) => {
         const section = document.createElement('div');
         section.className = 'company-section';
         section.id = `section-${company.id}`;
@@ -869,8 +822,10 @@ function renderAllSections(companies, cache) {
                 </h2>
                 <div class="section-meta">
                     <span class="fetch-time" id="meta-${company.id}"></span>
+                    <button class="btn-remove" onclick="handleRemoveCompany('${company.id}')" title="Stop tracking ${escapeHtml(company.name)}">✕ Remove</button>
                 </div>
             </div>
+            <div class="research-links">${researchLinks(company)}</div>
             <div class="news-section-label">Latest News</div>
             <div class="news-grid" id="news-${company.id}"></div>
         `;
@@ -897,57 +852,17 @@ function updateTimestamp() {
     }
 }
 
-// ─── Modal ────────────────────────────────────────────────────────────────────
-
-function openModal() {
-    renderModalList();
-    document.getElementById('modalOverlay').classList.add('open');
-}
-
-function closeModal() {
-    document.getElementById('modalOverlay').classList.remove('open');
-    document.getElementById('addName').value = '';
-    document.getElementById('addTicker').value = '';
-}
-
-function handleOverlayClick(e) {
-    if (e.target === document.getElementById('modalOverlay')) closeModal();
-}
-
-function renderModalList() {
+function handleRemoveCompany(id) {
     const companies = loadCompanies();
-    const list = document.getElementById('companyList');
-
-    if (!companies.length) {
-        list.innerHTML = `<div class="empty-list">No companies tracked yet. Add one below.</div>`;
-        return;
-    }
-
-    list.innerHTML = companies.map((c, i) => `
-        <div class="company-row">
-            <div class="company-row-logo" style="background:${c.gradient}">
-                ${initials(c.name)}
-            </div>
-            <div class="company-row-info">
-                <div class="company-row-name">${escapeHtml(c.name)}</div>
-                <div class="company-row-ticker">${escapeHtml(c.ticker || '—')}</div>
-            </div>
-            <button class="btn btn-danger" onclick="handleRemoveCompany(${i})">Remove</button>
-        </div>
-    `).join('');
-}
-
-function handleRemoveCompany(index) {
-    const companies = loadCompanies();
-    const removed = companies.splice(index, 1)[0];
+    const idx = companies.findIndex(c => c.id === id);
+    if (idx === -1) return;
+    const [removed] = companies.splice(idx, 1);
     saveCompanies(companies);
 
-    // Remove from news cache
     const cache = loadNewsCache();
     delete cache[removed.id];
     saveNewsCache(cache);
 
-    renderModalList();
     redrawDashboard();
 }
 
